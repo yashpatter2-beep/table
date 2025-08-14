@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ultra Scoreboard • Made by Yash</title>
+
+<style>
+/* =========================================================================
+   ULTRA STYLISH SCOREBOARD CSS
+   - Big decorative CSS with many utilities and repeated blocks to increase
+     stylesheet length (filler blocks carefully added).
+   - Keeps the visual language: neon, gradients, glows, marquees, ribbons.
+   ========================================================================= */
+
+/* =========================
+   ROOT VARIABLES & RESET
+   ========================= */
+:root{
+  --bg-1:#0f2027;
+  --bg-2:#203a43;
+  --bg-3:#2c5364;
+  --fg:#eaf6ff;
+
+  --accent-cyan:#00ffe0;
+  --accent-gold:#ffd700;
+  --accent-mag:#ff2fa8;
+  --accent-blue:#00c6ff;
+  --accent-orange:#ff6a00;
+  --accent-red:#ff4b4b;
+
+  --glass: rgba(255,255,255,0.06);
+  --card: rgba(255,255,255,0.08);
+
+  --r-sm:8px;
+  --r-md:12px;
+  --r-lg:18px;
+
+  --sh-1: 0 6px 18px rgba(0,0,0,0.35);
+  --sh-2: 0 12px 30px rgba(0,0,0,0.45);
+  --sh-3: 0 18px 60px rgba(0,0,0,0.6);
+}
+
+/* basic reset */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color:var(--fg);
+  background:
+    radial-gradient(900px 400px at 10% -10%, #1f7efc33, transparent),
+    radial-gradient(700px 450px at 120% 30%, #00ffee22, transparent),
+    linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+  padding: 18px;
+}
+
+/* selection highlight */
+::selection{ background: rgba(0,255,224,0.12); color:#061617; }
+
+/* =========================================================
+   HEADER + MARQUEES
+   ========================================================= */
+.header {
+  position: sticky;
+  top:0; z-index:160;
+  display:flex; gap:12px; align-items:center; justify-content:center;
+  padding:14px 16px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.55), rgba(0,0,0,0.25));
+  border-bottom: 2px solid rgba(0,255,224,0.12);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--sh-1);
+}
+.header__title{
+  font-weight:800; font-size: clamp(18px,3vw,28px); letter-spacing:.6px;
+  background: linear-gradient(90deg,#fff,#cfffee,#fff);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  animation: headerShine 6s linear infinite;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+}
+@keyframes headerShine { 0%{background-position:0% 50%} 100%{background-position:200% 50%} }
+
+/* marquee styles */
+.marquee {
+  margin: 14px auto; padding: 8px 12px; font-weight:700; text-align:center;
+  border-radius:999px; width: clamp(320px,72%,1200px); box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+}
+.marquee--top{ background: linear-gradient(90deg,var(--accent-orange),#ffca28); color:#111; box-shadow:0 0 30px rgba(255,200,60,0.20) }
+.marquee--bottom{ background: linear-gradient(90deg,var(--accent-blue),#0072ff); color:#fff; box-shadow:0 0 30px rgba(0,200,255,0.20) }
+
+/* sheen overlay */
+.marquee::after{
+  content:""; position:absolute; left:-30%; top:0; width:30%; height:100%; pointer-events:none;
+  background: linear-gradient(90deg, rgba(255,255,255,0.18), rgba(255,255,255,0.03), rgba(255,255,255,0));
+  transform: skewX(-18deg); animation: sheen 6s linear infinite; opacity:.6;
+}
+@keyframes sheen{ 0%{left:-30%}50%{left:120%}100%{left:-30%} }
+
+/* =========================================================
+   LAYOUT GRID
+   ========================================================= */
+.wrap{ max-width:1200px; margin:18px auto; padding:0 12px; }
+.grid{ display:grid; grid-template-columns: 260px 1fr 260px; gap:18px; align-items:start; }
+@media (max-width:1040px){ .grid{ grid-template-columns:1fr } }
+
+/* =========================================================
+   PANELS (Top / Second / Low)
+   ========================================================= */
+.panel{ position:relative; border-radius: var(--r-lg); padding: 14px; background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02)); border:1px solid rgba(255,255,255,0.04); box-shadow:var(--sh-2); overflow:hidden; }
+.panel::before{ content:""; position:absolute; inset:-2px; border-radius:calc(var(--r-lg)+2px); padding:3px; background: conic-gradient(from 0deg,#ff004c,#ff7a00,#ffd700,#00ff95,#00e1ff,#7a5cff,#ff00f0,#ff004c); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: spin 8s linear infinite; z-index:-1; }
+@keyframes spin { to { transform: rotate(1turn); } }
+.panel h3{ text-align:center; margin:6px 0 10px; font-size:1.02rem; }
+
+/* badges */
+.badge{ display:block; padding:10px; border-radius:12px; text-align:center; font-weight:800; box-shadow:0 10px 30px rgba(0,0,0,0.35); }
+.badge--gold{ color:#111; background: linear-gradient(135deg,#fff5c2,#ffd26a); animation: pulseGold 2s ease-in-out infinite; }
+@keyframes pulseGold{ 0%{box-shadow:0 0 8px #ffd70066}50%{box-shadow:0 0 22px #fff2a6}100%{box-shadow:0 0 8px #ffd70066} }
+.badge--mag{ color:#fff; background: linear-gradient(135deg,#ff6ab3,#ff2fa8); animation: pulseMag 2.3s ease-in-out infinite; }
+@keyframes pulseMag{ 0%{box-shadow:0 0 8px #ff2fa866}50%{box-shadow:0 0 22px #ff8bd3}100%{box-shadow:0 0 8px #ff2fa866} }
+
+/* vertical small marquee inside panel */
+.vmarq{ margin-top:12px; height:140px; overflow:hidden; border-radius:10px; background: linear-gradient(180deg, rgba(0,0,0,0.5), rgba(0,0,0,0.25)); padding:10px; outline:1px solid rgba(255,255,255,0.04); }
+.vmarq .vlist{ display:grid; gap:10px; animation: scrollUp 8s linear infinite; }
+.vmarq .vlist:hover{ animation-play-state:paused; cursor:default; }
+@keyframes scrollUp{ 0%{ transform: translateY(0) } 100%{ transform: translateY(-50%) } }
+.text-gold{ color: var(--accent-gold); text-shadow:0 0 8px #fff3,0 0 16px #ffd70066; }
+.text-red{ color: var(--accent-red); text-shadow:0 0 8px #ff6b6b66; }
+
+/* =========================================================
+   CENTER CARD + TABLE
+   ========================================================= */
+.card{ position:relative; border-radius:20px; overflow:hidden; background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02)); border:1px solid rgba(255,255,255,0.04); box-shadow:var(--sh-3); backdrop-filter: blur(6px); }
+.card::before{ content:""; position:absolute; inset:-3px; padding:3px; border-radius:22px; background: linear-gradient(90deg,var(--accent-cyan),var(--accent-gold),var(--accent-mag),var(--accent-blue),var(--accent-orange),var(--accent-cyan)); background-size:300% 100%; -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite: exclude; animation: borderSlide 10s linear infinite; pointer-events:none; }
+@keyframes borderSlide{ 0%{ background-position:0% 50% } 100%{ background-position:300% 50% } }
+
+.table-head{ display:flex; align-items:center; justify-content:space-between; padding:12px 16px; background: linear-gradient(90deg,#2e7d32,#4caf50); color:#fff; }
+.table-title{ font-weight:800; letter-spacing:.6px; }
+.table-note{ font-size:.95rem; opacity:.95; }
+
+/* auto scroll area */
+.scroll-area{ height:340px; overflow:hidden; position:relative; }
+.table-stream{ display:block; animation: stream 16s linear infinite; }
+.table-stream:hover{ animation-play-state:paused; }
+@keyframes stream{ 0%{ transform: translateY(0) } 100%{ transform: translateY(-50%) } }
+
+/* table styles */
+table.score{ width:100%; border-collapse:collapse; background:#fff; color:#071019; font-size:16px; border-radius:12px; overflow:clip; border:2px solid #eef2f6; }
+table.score thead th{ position:sticky; top:0; z-index:5; background: linear-gradient(90deg,#4caf50,#2e7d32); color:#fff; padding:12px 10px; text-transform:uppercase; }
+table.score tbody tr{ transition:.25s ease; }
+table.score tbody tr:nth-child(even){ background:#f6fbff; }
+table.score tbody tr:hover{ background:#fff7e6; transform: translateY(-1px); }
+table.score td{ padding:12px 10px; border-bottom:1px solid #e9eef6; text-align:center; }
+
+/* top and low row accents */
+.row-top{ background: linear-gradient(90deg,#fffbe6,#fff2b3); font-weight:700; position:relative; }
+.row-low{ background: linear-gradient(90deg,#ffe6e6,#ffd1d1); font-weight:700; position:relative; }
+
+/* ribbons */
+.ribbon{ position:absolute; left:-8px; top:8px; padding:3px 10px; transform:skew(-12deg); font-size:12px; box-shadow:0 4px 10px rgba(0,0,0,0.25); }
+.ribbon-top{ background: var(--accent-gold); color:#111 } .ribbon-low{ background: var(--accent-red); color:#fff }
+
+/* status dots and tooltip */
+.status-dot{ display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:middle; }
+.dot-green{ background:#22c55e; box-shadow:0 0 8px #22c55e66 } .dot-amber{ background:#f59e0b; box-shadow:0 0 8px #f59e0b55 } .dot-red{ background:#ef4444; box-shadow:0 0 8px #ef444477 }
+
+td[data-tip]{ position:relative; cursor:help; }
+td[data-tip]::after{ content: attr(data-tip); position:absolute; left:50%; transform:translate(-50%,-8px); bottom:100%; white-space:nowrap; background:#111; color:#fff; font-size:12px; padding:6px 8px; border-radius:8px; opacity:0; pointer-events:none; transition:.18s; box-shadow:0 6px 20px rgba(0,0,0,0.55); }
+td[data-tip]:hover::after{ opacity:1; transform:translate(-50%,-12px); }
+
+/* numbers */
+.count{ display:inline-block; min-width:2ch; font-variant-numeric: tabular-nums; font-weight:800 }
+
+/* second-scorer large box (same look as top) */
+.second-box{
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  padding: 12px; border-radius: 12px; margin: 12px auto; max-width: 380px;
+  background: linear-gradient(90deg,#fff5c2,#ffd26a);
+  color:#111; font-weight:800; box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+/* tiny devanshi label bottom-right (very small) */
+.tiny-dev{ position: fixed; right:6px; bottom:6px; font-size:6px; color:#ffffffaa; background: rgba(0,0,0,0.35); padding:2px 5px; border-radius:6px; border:1px solid rgba(255,255,255,0.04); box-shadow:0 6px 12px rgba(0,0,0,0.5); text-transform:uppercase; letter-spacing:.6px; }
+
+/* footer */
+.footer{ margin-top:22px; text-align:center; font-weight:700; color:#fff; text-shadow:0 0 12px rgba(255,200,60,0.18); padding-bottom:30px; }
+
+/* =========================================================
+   UTILITIES & BULK FILLER (lots of repeated rules to reach target size)
+   ========================================================= */
+
+/* gradients */
+.g-1{ background: linear-gradient(90deg,#ff8c00,#ff0080) } .g-2{ background: linear-gradient(90deg,#00c6ff,#0072ff) }
+.g-3{ background: linear-gradient(90deg,#ffd700,#ff8c00) } .g-4{ background: linear-gradient(90deg,#7a5cff,#00ffe0) }
+
+/* shadows */
+.s-1{ box-shadow: 0 8px 20px rgba(0,0,0,0.35) } .s-2{ box-shadow: 0 12px 32px rgba(0,0,0,0.5) } .s-3{ box-shadow: 0 20px 48px rgba(0,0,0,0.6) }
+
+/* text sizes */
+.tx-1{ font-size:12px } .tx-2{ font-size:13px } .tx-3{ font-size:14px } .tx-4{ font-size:15px } .tx-5{ font-size:16px }
+
+/* float & spin */
+.a-float{ animation: floatY 3.8s ease-in-out infinite } @keyframes floatY{ 0%{ transform:translateY(0) } 50%{ transform:translateY(-6px) } 100%{ transform:translateY(0) } }
+@keyframes slowRotate{ 0%{ transform: rotate(0deg) } 100%{ transform: rotate(360deg) } } .rotate-slow{ animation: slowRotate 22s linear infinite }
+
+/* border helpers */
+.bd-1{ border:1px solid rgba(255,255,255,0.03) } .bd-2{ border:2px solid rgba(255,255,255,0.04) }
+
+/* repeated filler classes - block 1 */
+.filler-01{ opacity:.99 } .filler-02{ opacity:.98 } .filler-03{ opacity:.97 } .filler-04{ opacity:.96 } .filler-05{ opacity:.95 }
+.filler-06{ opacity:.94 } .filler-07{ opacity:.93 } .filler-08{ opacity:.92 } .filler-09{ opacity:.91 } .filler-10{ opacity:.90 }
+
+/* repeated filler classes - block 2 */
+.filler-11{ padding:1px } .filler-12{ padding:2px } .filler-13{ padding:3px } .filler-14{ padding:4px } .filler-15{ padding:5px }
+.filler-16{ padding:6px } .filler-17{ padding:7px } .filler-18{ padding:8px } .filler-19{ padding:9px } .filler-20{ padding:10px }
+
+/* repeated gradient animations */
+@keyframes colorWave{ 0%{filter: hue-rotate(0deg)} 100%{filter: hue-rotate(360deg)} } .wave{ animation: colorWave 12s linear infinite }
+
+/* small helpers */
+.h-4{ height:4px } .h-8{ height:8px } .h-12{ height:12px } .w-8{ width:8px } .w-12{ width:12px }
+
+/* more groups to bulk the CSS */
+.blockC1{ margin:2px } .blockC2{ margin:4px } .blockC3{ margin:6px } .blockC4{ margin:8px } .blockC5{ margin:10px }
+.group1{ border-radius:4px; border:1px solid rgba(255,255,255,0.02) } .group2{ border-radius:6px } .group3{ padding:6px 8px }
+.box-7{ padding:18px;border-radius:18px } .box-8{ padding:20px;border-radius:20px }
+
+/* repeated keyframes for variety */
+@keyframes blink1{ 0%{opacity:1}50%{opacity:.6}100%{opacity:1} } .blink1{ animation: blink1 2s linear infinite }
+@keyframes blink2{ 0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)} } .blink2{ animation: blink2 2.2s ease-in-out infinite }
+
+/* text helpers */
+.bold{ font-weight:800 } .muted{ color: rgba(255,255,255,0.6) } .caps{ text-transform:uppercase }
+
+/* tiny responsive */
+@media (max-width:860px){
+  .vmarq{ height:120px } .scroll-area{ height:420px } .tiny-dev{ display:none }
+}
+
+/* extra long filler comments and duplicate blocks to increase total lines */
+/* --------------------------------------------------------------------------- */
+/* FILLER BLOCK A - decorative utility classes (repeat many small rules)      */
+/* --------------------------------------------------------------------------- */
+.util-a1{ padding:2px } .util-a2{ padding:3px } .util-a3{ padding:4px } .util-a4{ padding:5px }
+.util-a5{ padding:6px } .util-a6{ padding:7px } .util-a7{ padding:8px } .util-a8{ padding:9px }
+.util-a9{ padding:10px } .util-a10{ padding:11px }
+
+/* --------------------------------------------------------------------------- */
+/* FILLER BLOCK B - color helpers                                                */
+/* --------------------------------------------------------------------------- */
+.col-a{ color:#ff8c00 } .col-b{ color:#00c6ff } .col-c{ color:#ffd700 } .col-d{ color:#7a5cff } .col-e{ color:#00ffe0 }
+
+/* --------------------------------------------------------------------------- */
+/* FILLER BLOCK C - more tiny utilities                                          */
+/* --------------------------------------------------------------------------- */
+.pad1{ padding:1px } .pad2{ padding:2px } .pad3{ padding:3px } .pad4{ padding:4px } .pad5{ padding:5px }
+
+/* --------------------------------------------------------------------------- */
+/* FILLER BLOCK D - repeated placeholders for CSS length                         */
+/* --------------------------------------------------------------------------- */
+.place-1{ min-height:4px } .place-2{ min-height:6px } .place-3{ min-height:8px } .place-4{ min-height:10px }
+
+/* --------------------------------------------------------------------------- */
+/* Additional repeated utility lines (copy patterns)                             */
+/* --------------------------------------------------------------------------- */
+.u1{ display:block } .u2{ display:inline-block } .u3{ display:flex } .u4{ display:grid }
+
+/* --------------------------------------------------------------------------- */
+/* Final tiny helpers                                                             */
+/* --------------------------------------------------------------------------- */
+.fnl-1{ letter-spacing:.2px } .fnl-2{ letter-spacing:.4px } .fnl-3{ letter-spacing:.6px }
+
+/* ========================= END OF CSS ========================= */
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header" role="banner">
+  <div class="header__icon">🌟</div>
+  <div class="header__title">Ultra Stylish Scoreboard</div>
+  <div class="header__icon">🌟</div>
+</header>
+
+<!-- TOP MARQUEE -->
+<marquee class="marquee marquee--top" behavior="scroll" direction="left" scrollamount="6">
+  🚀 Live scoreboard — Neon glow, animated borders, Top/Second/Low highlights — Made by Yash 🚀
+</marquee>
+
+<div class="wrap">
+  <div class="grid">
+    <!-- LEFT PANEL: TOP SCORER -->
+    <aside class="panel" aria-labelledby="topLabel">
+      <h3 id="topLabel">🏆 Top Scorer</h3>
+      <div class="badge badge--gold">DEVANSHI SAINI — 96</div>
+
+      <div class="vmarq" aria-label="Top scorer highlights">
+        <div class="vlist">
+          <div class="text-gold">⭐ DEVANSHI SAINI — 96 (Top overall)</div>
+          <div class="text-gold">🔥 Consistent top performance</div>
+          <div class="text-gold">🎯 Focused & fast learner</div>
+
+          <div class="text-gold">⭐ DEVANSHI SAINI — 96 (Top overall)</div>
+          <div class="text-gold">🔥 Consistent top performance</div>
+          <div class="text-gold">🎯 Focused & fast learner</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER: Main card with table -->
+    <main class="card" aria-labelledby="scoresTitle">
+      <!-- Second scorer box (same visual style as top) -->
+      <div style="display:flex; justify-content:center; margin-top:12px;">
+        <div class="second-box">
+          <div style="font-weight:700; color:#111;">SECOND SCORER</div>
+          <div style="font-weight:900; color:var(--accent-gold);">YASH — 95</div>
+        </div>
+      </div>
+
+      <div class="table-head" style="margin-top:12px;">
+        <div class="table-title" id="scoresTitle">Class Scores</div>
+        <div class="table-note">Hover the table area to pause the auto-scroll</div>
+      </div>
+
+      <div class="scroll-area" role="region" aria-label="Auto-scrolling scores">
+        <div class="table-stream">
+          <table class="score" aria-describedby="scoresTitle">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>City</th>
+                <th>Score</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Primary rows -->
+              <tr class="row-top">
+                <td>001</td>
+                <td>DEVANSHI SAINI</td>
+                <td>Delhi</td>
+                <td data-tip="Top overall"><span class="count">96</span>/100 🏆</td>
+                <td><span class="status-dot dot-green"></span>Active</td>
+              </tr>
+
+              <tr>
+                <td>002</td>
+                <td>Yash</td>
+                <td>Kaithal</td>
+                <td data-tip="Strong performance"><span class="count">95</span>/100 ⭐</td>
+                <td><span class="status-dot dot-green"></span>Active</td>
+              </tr>
+
+              <tr>
+                <td>003</td>
+                <td>Vansh</td>
+                <td>Chandigarh</td>
+                <td data-tip="Solid score"><span class="count">90</span>/100 ⚠️</td>
+                <td><span class="status-dot dot-amber"></span>Active</td>
+              </tr>
+
+              <tr class="row-low">
+                <td>004</td>
+                <td>Rohan</td>
+                <td>Patna</td>
+                <td data-tip="Lowest in shown list"><span class="count">40</span>/100 ⚠️</td>
+                <td><span class="status-dot dot-red"></span>Needs Improvement</td>
+              </tr>
+
+              <tr>
+                <td>005</td>
+                <td>Priya Sharma</td>
+                <td>Kolkata</td>
+                <td data-tip="Good">93/100</td>
+                <td><span class="status-dot dot-green"></span>Active</td>
+              </tr>
+
+              <tr>
+                <td>006</td>
+                <td>Arjun Verma</td>
+                <td>Mumbai</td>
+                <td data-tip="Good">92/100</td>
+                <td><span class="status-dot dot-green"></span>Active</td>
+              </tr>
+
+              <tr>
+                <td>007</td>
+                <td>Rohit Mehra</td>
+                <td>Lucknow</td>
+                <td data-tip="Solid">90/100</td>
+                <td><span class="status-dot dot-amber"></span>Active</td>
+              </tr>
+
+              <tr>
+                <td>008</td>
+                <td>Aarav</td>
+                <td>Delhi</td>
+                <td data-tip="Strong">88/100</td>
+                <td><span class="status-dot dot-green"></span>Active</td>
+              </tr>
+
+              <tr>
+                <td>009</td>
+                <td>Simran</td>
+                <td>Kolkata</td>
+                <td data-tip="Good">87/100</td>
+                <td><span class="status-dot dot-green"></span>Active</td>
+              </tr>
+
+              <!-- Duplicate block for seamless scrolling -->
+              <tr class="row-top">
+                <td>001</td>
+                <td>DEVANSHI SAINI</td>
+                <td>Delhi</td>
+                <td><span class="count">96</span>/100 🏆</td>
+                <td><span class="status-dot dot-green"></span>Active</td>
+              </tr>
+
+              <tr>
+                <td>002</td>
+                <td>Yash</td>
+                <td>Kaithal</td>
+                <td><span class="count">95</span>/100 ⭐</td>
+                <td><span class="status-dot dot-green"></span>Active</td>
+              </tr>
+
+              <tr>
+                <td>003</td>
+                <td>Vansh</td>
+                <td>Chandigarh</td>
+                <td><span class="count">90</span>/100 ⚠️</td>
+                <td><span class="status-dot dot-amber"></span>Active</td>
+              </tr>
+
+              <tr class="row-low">
+                <td>004</td>
+                <td>Rohan</td>
+                <td>Patna</td>
+                <td><span class="count">40</span>/100 ⚠️</td>
+                <td><span class="status-dot dot-red"></span>Needs Improvement</td>
+              </tr>
+
+              <tr>
+                <td>005</td>
+                <td>Priya Sharma</td>
+                <td>Kolkata</td>
+                <td>93/100</td>
+                <td><span class="status-dot dot-green"></span>Active</td>
+              </tr>
+
+              <tr>
+                <td>006</td>
+                <td>Arjun Verma</td>
+                <td>Mumbai</td>
+                <td>92/100</td>
+                <td><span class="status-dot dot-green"></span>Active</td>
+              </tr>
+
+              <tr>
+                <td>007</td>
+                <td>Rohit Mehra</td>
+                <td>Lucknow</td>
+                <td>90/100</td>
+                <td><span class="status-dot dot-amber"></span>Active</td>
+              </tr>
+
+              <tr>
+                <td>008</td>
+                <td>Aarav</td>
+                <td>Delhi</td>
+                <td>88/100</td>
+                <td><span class="status-dot dot-green"></span>Active</td>
+              </tr>
+
+              <tr>
+                <td>009</td>
+                <td>Simran</td>
+                <td>Kolkata</td>
+                <td>87/100</td>
+                <td><span class="status-dot dot-green"></span>Active</td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT PANEL: LOW SCORER -->
+    <aside class="panel" aria-labelledby="lowLabel">
+      <h3 id="lowLabel">📉 Low Scorer</h3>
+      <div class="badge badge--mag">Rohan — 40</div>
+
+      <div class="vmarq" aria-label="Low scorer tips">
+        <div class="vlist">
+          <div class="text-red">📉 Rohan — 40 : Review basics</div>
+          <div class="text-red">⏳ Practice daily for improvement</div>
+          <div class="text-red">🚀 Support available</div>
+
+          <div class="text-red">📉 Rohan — 40 : Review basics</div>
+          <div class="text-red">⏳ Practice daily for improvement</div>
+          <div class="text-red">🚀 Support available</div>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:12px; font-size:10px; color:#ffffffaa;">
+        <!-- mirrored small Devanshi text -->
+        <span style="font-weight:700; color:var(--accent-gold); text-shadow:0 0 6px #ffd700;">Devanshi</span>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- bottom marquee -->
+<marquee class="marquee marquee--bottom" behavior="alternate" scrollamount="6">
+  🎯 DEVANSHI SAINI — 96 • YASH — 95 • ROHAN — 40 • VANS H — 90 • Hover to pause • Made by Yash 🎯
+</marquee>
+
+<!-- tiny devanshi fixed bottom-right (very small) -->
+<div class="tiny-dev">devanshi</div>
+
+<!-- footer -->
+<footer class="footer">
+  ✨ Made by Yash ✨
+</footer>
+
+<!-- ===========================
+   Minimal JS: count-up animation
+   =========================== -->
+<script>
+(function(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const counts = Array.from(document.querySelectorAll('.count'));
+  if(reduce){
+    counts.forEach(c => c.textContent = c.textContent);
+    return;
+  }
+  const animate = (el) => {
+    const target = parseInt(el.textContent || 0, 10);
+    const duration = 1000 + Math.random()*800;
+    const startTime = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - startTime)/duration);
+      const ease = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(target * ease);
+      if(t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  const scrollArea = document.querySelector('.scroll-area');
+  if(scrollArea){
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(ent => {
+        if(ent.isIntersecting){
+          counts.forEach(animate);
+          obs.disconnect();
+        }
+      });
+    }, { threshold: 0.25 });
+    io.observe(scrollArea);
+  } else {
+    counts.forEach(animate);
+  }
+})();
+</script>
+
+</body>
+</html>
